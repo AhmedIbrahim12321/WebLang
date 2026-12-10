@@ -1,0 +1,25 @@
+# A simple website with variables, arithmetic, conditions and loops.
+PAGE "WebLang Demo"
+BACKGROUND white
+COLOR navy
+TITLE "Welcome to WebLang"
+LET name = "Ahmed"
+TEXT "Hello, " + name
+LET score = 10 + 5 * 2
+PRINT score
+IF score >= 20 THEN
+    COLOR green
+    TEXT "Success!"
+ELSE
+    COLOR red
+    TEXT "Try again"
+END
+LET i = 1
+WHILE i <= 3 DO
+    TEXT i
+    LET i = i + 1
+END
+COLOR blue
+BUTTON "Get Started"
+LINK "Learn HTML" "https://developer.mozilla.org/en-US/docs/Web/HTML"
+END

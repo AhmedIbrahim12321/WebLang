@@ -1,0 +1,26 @@
+WebLang Grammar (EBNF)
+One statement per line. Blank lines and # comments are ignored.
+Keywords are case-insensitive; identifiers are case-sensitive.
+
+program    = PAGE STRING newline block END [newline] EOF ;
+block      = { statement newline } ;
+statement  = LET IDENT '=' expr
+           | (TITLE | TEXT | BUTTON | IMAGE | PRINT) expr
+           | LINK expr expr
+           | (COLOR | BACKGROUND) (IDENT | STRING)
+           | IF expr THEN newline block [ELSE newline block] END
+           | WHILE expr [DO] newline block END ;
+expr       = additive [ ('==' | '!=' | '<' | '>' | '<=' | '>=') additive ] ;
+additive   = term { ('+' | '-') term } ;
+term       = factor { ('*' | '/') factor } ;
+factor     = NUMBER | STRING | IDENT | TRUE | FALSE | '-' factor | '(' expr ')' ;
+
+Types: number, string, boolean. + concatenates two strings or adds numbers.
+LET creates or updates a variable; its type must stay the same.
+Variables newly declared inside IF/WHILE blocks are local to that block.
+Existing variables can be updated inside a block.
+IF and WHILE require boolean conditions.
+COLOR changes the text color of subsequent HTML elements.
+BACKGROUND sets the whole page background (last executed value wins).
+LINK expects two string expressions (label, URL); IMAGE expects a string path.
+END closes the nearest IF, WHILE or PAGE.

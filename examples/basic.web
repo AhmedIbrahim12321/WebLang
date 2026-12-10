@@ -1,0 +1,7 @@
+PAGE "My First Website"
+BACKGROUND ivory
+COLOR blue
+TITLE "Hello World"
+TEXT "This page was built with WebLang."
+BUTTON "Start"
+END
